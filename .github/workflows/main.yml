@@ -1,0 +1,24 @@
+name: Build glance-camera
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build glance.app
+        run: |
+          xcodebuild -project glance.xcodeproj \
+            -scheme glance \
+            -configuration Release \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="-" \
+            CODE_SIGNING_REQUIRED=NO \
+            build
+      - name: Zip app bundle
+        run: ditto -c -k --keepParent build/Build/Products/Release/glance.app glance-camera.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glance-camera
+          path: glance-camera.zip
