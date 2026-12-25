@@ -289,15 +289,19 @@ struct NotchOverlayView: View {
                 pulseScale: scanPulseScale,
                 pulseOpacity: scanPulseOpacity
             )
-        } else {
-            DepthScanAnimationView(media: controller.media, depthProgress: isScanDepthFlat ? 0 : 1)
-                .padding(.leading, scanContentPaddingLeading)
-                .padding(.trailing, scanContentPaddingTrailing)
-                .padding(.top, scanContentPaddingTop)
-                .padding(.bottom, scanContentPaddingBottom)
-                .scaleEffect(scanPulseScale)
-                .opacity(scanPulseOpacity)
-        }
+                } else {
+                        if let session = CameraManager.active?.session {
+                CameraPreviewView(session: session)
+                    .frame(width: 56, height: 56)
+                    .clipShape(Circle())
+                    .padding(.leading, scanContentPaddingLeading)
+                    .padding(.trailing, scanContentPaddingTrailing)
+                    .padding(.top, scanContentPaddingTop)
+                    .padding(.bottom, scanContentPaddingBottom)
+            }
+
+            }
+
     }
 
     var body: some View {

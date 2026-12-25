@@ -106,11 +106,15 @@ final class CameraManager: NSObject {
     @ObservationIgnored private var deviceSwap: Task<Bool, Never>?
     @ObservationIgnored private var deviceSwapCount = 0
 
+    static weak var active: CameraManager?
+
     override init() {
         super.init()
+        Self.active = self
         framePublisher.owner = self
         observeSessionAndSystemEvents()
     }
+
 
     deinit {
         for (center, token) in observerTokens {
